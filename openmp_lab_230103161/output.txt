@@ -1,0 +1,121 @@
+Backend: omp | Logical Cores: 8 | Student: 230103161
+NUMBA_NUM_THREADS = 8 | thread sweep = [1, 2, 4, 8]
+
+================ TASK 1 ================
+  buggy run  1 @ 8 thr: lost=  2951908  max|hist-ref|=   60711  max|w-ref|=8.371724e+04
+  buggy run  2 @ 8 thr: lost=  3253175  max|hist-ref|=   66956  max|w-ref|=9.192558e+04
+  buggy run  3 @ 8 thr: lost=  3264796  max|hist-ref|=   67385  max|w-ref|=9.252440e+04
+  buggy run  4 @ 8 thr: lost=  3241940  max|hist-ref|=   66734  max|w-ref|=9.155465e+04
+  buggy run  5 @ 8 thr: lost=  3264285  max|hist-ref|=   67308  max|w-ref|=9.241843e+04
+  buggy run  6 @ 8 thr: lost=  3265034  max|hist-ref|=   67354  max|w-ref|=9.271551e+04
+  buggy run  7 @ 8 thr: lost=  3240899  max|hist-ref|=   66714  max|w-ref|=9.154152e+04
+  buggy run  8 @ 8 thr: lost=  3262980  max|hist-ref|=   67142  max|w-ref|=9.216909e+04
+  buggy run  9 @ 8 thr: lost=  3126346  max|hist-ref|=   64379  max|w-ref|=8.838642e+04
+  buggy run 10 @ 8 thr: lost=  3252174  max|hist-ref|=   66946  max|w-ref|=9.200641e+04
+  TOTAL lost updates over 10 runs: 32123537 | max hist discrepancy: 67385 | max weight discrepancy: 9.271551e+04
+  safe_hist_omp @ 1 thr:     6.65 ms | worker_hits=[256] | active=1
+  safe_hist_omp @ 2 thr:     8.08 ms | worker_hits=[128, 128] | active=2
+  safe_hist_omp @ 4 thr:     5.29 ms | worker_hits=[64, 64, 64, 64] | active=4
+  safe_hist_omp @ 8 thr:     3.45 ms | worker_hits=[32, 32, 32, 32, 32, 32, 32, 32] | active=8
+  [OK] safe_hist_omp is bit-identical across [1, 2, 4, 8] threads
+  max |safe_w - serial_w| = 2.852e-09 (different, but fixed, summation order)
+
+================ TASK 2 ================
+  1 thr: unpadded     40.36 ms | padded     42.06 ms | padded speedup vs unpadded =  0.96x
+  2 thr: unpadded     42.09 ms | padded     43.02 ms | padded speedup vs unpadded =  0.98x
+  4 thr: unpadded     46.57 ms | padded     43.78 ms | padded speedup vs unpadded =  1.06x
+  8 thr: unpadded     70.56 ms | padded     79.30 ms | padded speedup vs unpadded =  0.89x
+  [OK] element-wise equality verified for [1, 2, 4, 8]
+  Padding speedup at 8 threads: 0.89x
+
+================ TASK 3 ================
+  1 thr: static   107.58 ms (LIR 1.0000) | balanced   107.50 ms (LIR 1.0000)
+  2 thr: static    66.20 ms (LIR 1.0000) | balanced    58.71 ms (LIR 1.0000)
+  4 thr: static    37.05 ms (LIR 1.0009) | balanced    42.65 ms (LIR 1.0002)
+  8 thr: static    27.20 ms (LIR 1.0017) | balanced    26.70 ms (LIR 1.0004)
+  static  ops per thread: [1289160, 1289460, 1291360, 1289360, 1289260, 1289160, 1289460, 1291360]
+  balanced ops per thread: [1289856, 1289772, 1289780, 1289632, 1290080, 1289744, 1290084, 1289632]
+  [OK] max|static-balanced| = 0.000e+00 | LIR static=1.0017 balanced=1.0004
+
+================ TASK 4 ================
+  1 thr:    237.83 ms | final max_delta = 5.124934e-02 | speedup vs 1 thr =  1.00x
+  2 thr:    121.65 ms | final max_delta = 5.124934e-02 | speedup vs 1 thr =  1.96x
+  4 thr:    116.13 ms | final max_delta = 5.124934e-02 | speedup vs 1 thr =  2.05x
+  8 thr:     76.84 ms | final max_delta = 5.124934e-02 | speedup vs 1 thr =  3.10x
+  [OK] max_abs_diff vs 1-thread < 1e-9 for [1, 2, 4, 8]
+  max_delta: sweep 1 = 1.1006e+02 -> sweep 600 = 5.1249e-02
+
+=== TELEMETRY (timings / ratios) ===
+{
+  "t1_buggy_lost_per_run": [
+    2951908,
+    3253175,
+    3264796,
+    3241940,
+    3264285,
+    3265034,
+    3240899,
+    3262980,
+    3126346,
+    3252174
+  ],
+  "t1_buggy_total_lost": 32123537,
+  "t1_buggy_max_hist_discrepancy": 67385,
+  "t1_buggy_max_weight_discrepancy": 92715.51138600195,
+  "t1_safe_ms": {
+    "1": 6.652,
+    "2": 8.085,
+    "4": 5.291,
+    "8": 3.451
+  },
+  "t2_unpadded_ms": {
+    "1": 40.365,
+    "2": 42.086,
+    "4": 46.566,
+    "8": 70.556
+  },
+  "t2_padded_ms": {
+    "1": 42.058,
+    "2": 43.017,
+    "4": 43.776,
+    "8": 79.298
+  },
+  "t2_padding_speedup_at_max_threads": 0.89,
+  "t3_static_ms": {
+    "1": 107.584,
+    "2": 66.201,
+    "4": 37.049,
+    "8": 27.196
+  },
+  "t3_balanced_ms": {
+    "1": 107.497,
+    "2": 58.713,
+    "4": 42.654,
+    "8": 26.698
+  },
+  "t3_lir_static": 1.0017,
+  "t3_lir_balanced": 1.0004,
+  "t4_ms": {
+    "1": 237.827,
+    "2": 121.648,
+    "4": 116.127,
+    "8": 76.84
+  },
+  "t4_speedup": {
+    "1": 1.0,
+    "2": 1.955,
+    "4": 2.048,
+    "8": 3.095
+  },
+  "t4_final_max_delta": 0.051249341488215805
+}
+
+=== OPENMP PYTHON LAB VERIFICATION BUNDLE ===
+{
+  "instructor": "Instructor - Sufyan bin Uzayr",
+  "student_name": "Ainat Yermurat",
+  "student_id": 230103161,
+  "omp_layer": "omp",
+  "cpu_cores": 8,
+  "verification_digest": "814D3F48C8B71EDBFD75"
+}
